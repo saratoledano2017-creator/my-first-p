@@ -1,0 +1,34 @@
+name: Hello Pipeline
+
+# מתי הפייפליין ירוץ
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}   # מאפשר הפעלה ידנית ממסך Actions
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest   # המכונה הווירטואלית שהג'וב רץ עליה
+
+    steps:
+      # 1. הורדת הקוד של הריפו לתוך המכונה
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. התקנת Python (מותקן כברירת מחדל, אבל כך מלמדים במפורש)
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # 3. הרצת סקריפט
+      - name: Run script
+        run: python hello.py
+
+      # 4. פקודות shell פשוטות
+      - name: Print info
+        run: |
+          echo "שלום מהפייפליין"
+          echo "הענף: $GITHUB_REF_NAME"
+          echo "מספר הריצה: $GITHUB_RUN_NUMBER"
+          date
